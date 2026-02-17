@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Audio CAPTCHA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="audio-style.css"/>
+</head>
+<body>
+
+<div class="card">
+  <h2>Audio Verification</h2>
+  
+  <p class="instruction">Listen to the audio and enter the numbers you hear</p>
+
+  <div class="audio-controls">
+    <button class="play-btn" onclick="playAudio()" id="playBtn">
+      <span class="icon">🔊</span>
+      <span>Play Audio</span>
+    </button>
+    
+    <button class="refresh-btn" onclick="generateCaptcha()" title="Generate new audio">
+      <span class="icon">↻</span>
+    </button>
+  </div>
+
+  <div class="input-section">
+    <label for="audioInput">Enter the numbers</label>
+    <input type="text" id="audioInput" placeholder="Type what you hear..." autocomplete="off" maxlength="6"/>
+  </div>
+
+  <button class="verify-btn" onclick="verifyCaptcha()">Verify</button>
+
+  <div class="status hidden" id="status"></div>
+</div>
+
+<script src="audio-captcha.js"></script>
+</body>
+</html>

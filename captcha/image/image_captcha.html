@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image CAPTCHA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="image-style.css"/>
+</head>
+<body>
+
+<div class="card">
+  <h2>Verify you're human</h2>
+  
+  <p class="instruction">Select all images with <strong id="targetCategory">cars</strong></p>
+
+  <div class="image-grid" id="imageGrid">
+    <!-- Images will be dynamically inserted here -->
+  </div>
+
+  <button class="verify-btn" onclick="verifySelection()">Verify</button>
+
+  <div class="status hidden" id="status"></div>
+</div>
+
+<script src="image-captcha.js"></script>
+</body>
+</html>

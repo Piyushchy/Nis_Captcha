@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Math CAPTCHA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f4f4f4;
+      font-family: Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 36px 32px;
+      width: 340px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: normal;
+      margin-bottom: 24px;
+      color: #222;
+    }
+
+    .question {
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #111;
+      letter-spacing: 2px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 1.1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    input[type="number"]:focus {
+      border-color: #888;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-verify {
+      background: #222;
+      color: #fff;
+    }
+
+    .btn-verify:hover { background: #444; }
+
+    .btn-refresh {
+      background: #eee;
+      color: #333;
+    }
+
+    .btn-refresh:hover { background: #ddd; }
+
+    .msg {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      min-height: 18px;
+    }
+
+    .msg.ok  { color: green; }
+    .msg.err { color: red; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Solve to continue</h2>
+
+  <div class="question" id="question">—</div>
+
+  <input type="number" id="answer" placeholder="Your answer"/>
+
+  <div class="buttons">
+    <button class="btn-verify" onclick="verify()">Verify</button>
+    <button class="btn-refresh" onclick="generate()">↻ New</button>
+  </div>
+
+  <p class="msg" id="msg"></p>
+</div>
+
+<script>
+  let correctAnswer = 0;
+
+  function generate() {
+    const ops = ['+', '-', '×'];
+    const op  = ops[Math.floor(Math.random() * ops.length)];
+
+    let a, b;
+
+    if (op === '+') {
+      a = Math.floor(Math.random() * 20) + 1;
+      b = Math.floor(Math.random() * 20) + 1;
+      correctAnswer = a + b;
+    } else if (op === '-') {
+      a = Math.floor(Math.random() * 20) + 10;
+      b = Math.floor(Math.random() * a) + 1;
+      correctAnswer = a - b;
+    } else {
+      a = Math.floor(Math.random() * 9) + 2;
+      b = Math.floor(Math.random() * 9) + 2;
+      correctAnswer = a * b;
+    }
+
+    document.getElementById('question').textContent = `${a}  ${op}  ${b}  = ?`;
+    document.getElementById('answer').value = '';
+    document.getElementById('msg').textContent = '';
+    document.getElementById('msg').className = 'msg';
+    document.getElementById('answer').focus();
+  }
+
+  function verify() {
+    const input = document.getElementById('answer').value.trim();
+    const msg   = document.getElementById('msg');
+
+    if (input === '') {
+      msg.textContent = 'Please enter an answer.';
+      msg.className   = 'msg err';
+      return;
+    }
+
+    if (parseInt(input) === correctAnswer) {
+      msg.textContent = ' Correct! Verified.';
+      msg.className   = 'msg ok';
+    } else {
+      msg.textContent = ' Wrong answer. Try again.';
+      msg.className   = 'msg err';
+      setTimeout(generate, 1500);
+    }
+  }
+
+  document.getElementById('answer').addEventListener('keydown', e => {
+    if (e.key === 'Enter') verify();
+  });
+
+  generate();
+</script>
+
+</body>
+</html>

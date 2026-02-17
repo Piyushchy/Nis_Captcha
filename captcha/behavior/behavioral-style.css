@@ -1,0 +1,156 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f7f7f7;
+  --surface: #ffffff;
+  --border: #e2e2e2;
+  --text: #222222;
+  --muted: #888888;
+  --accent: #2563eb;
+  --error: #cc2200;
+  --success: #1a7a4a;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+  color: var(--text);
+}
+
+/* Fields */
+.field {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  border-color: #aaa;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Honeypot */
+.hp {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Verify row */
+.verify-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 16px;
+  padding: 10px 12px;
+  background: #f9f9f9;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.dot.pending  { background: #ccc; }
+.dot.checking { background: #f59e0b; }
+.dot.verified { background: #16a34a; }
+
+.verify-msg {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Submit button */
+button[type="submit"] {
+  width: 100%;
+  padding: 11px;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+button[type="submit"]:disabled {
+  background: #d4d4d4;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* Result message */
+.result {
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.result.error   { color: var(--error); }
+.result.success { color: var(--success); }
+.result.hidden  { display: none; }

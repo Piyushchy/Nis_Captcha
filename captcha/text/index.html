@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Text CAPTCHA</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="card">
+  <h2>Verify you're human</h2>
+
+  <div class="captcha-box">
+    <canvas id="captchaCanvas" width="340" height="80"></canvas>
+    <button class="refresh-btn" onclick="generateCaptcha()" title="Refresh">↻</button>
+  </div>
+
+  <div>
+    <label for="captchaInput">Enter the text above</label>
+    <input type="text" id="captchaInput" placeholder="Type here…" autocomplete="off" spellcheck="false"/>
+  </div>
+
+  <button class="verify-btn" onclick="verifyCaptcha()">Verify</button>
+
+  <div class="status hidden" id="status"></div>
+</div>
+
+<script src="captcha.js"></script>
+</body>
+</html>
